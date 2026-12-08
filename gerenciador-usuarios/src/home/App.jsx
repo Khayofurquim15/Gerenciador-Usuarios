@@ -1,6 +1,23 @@
 import './App.css'
+import ItemLista from '../components/itemLista';
+import { useEffect, useState } from 'react';
+import FormUser from '../components/formUser';
 
 function App() {
+
+  let [listaUsuarios, setListaUsuarios] = useState([]);
+
+  const receberDadosForm = (dados) => {
+
+    const novaLista = [...listaUsuarios];
+    novaLista.push(dados);
+    setListaUsuarios(novaLista);
+  };
+
+  useEffect(()=> {
+    console.log(listaUsuarios);
+
+  }, [listaUsuarios]);
 
   return (
     <div className='container' >
@@ -32,9 +49,10 @@ function App() {
           <div>
             em breve...
           </div>
-        </section>
+        </section> {/* FIM DA SECTION */}
 
         <section className='container-list-users' >
+
           <div className='header-list' >
             <h2>Lista de Usuarios</h2>
 
@@ -43,20 +61,29 @@ function App() {
           </div>
 
           <table className='table-users' >
+
             <thead>
-              <th>Usuario</th>
-              <th>Perfil</th>
-              <th>Ação</th>
+              <tr>
+                  <th>Usuario</th>
+                  <th>Perfil</th>
+                  <th>Ação</th>    
+              </tr>
+
             </thead>  
 
             <tbody>
-
+              <ItemLista />
             </tbody>
+
           </table>
 
-        </section>
+        </section> {/* FIM DA SECTION */}
 
       </main>
+
+      <div>
+        <FormUser usuario={receberDadosForm} />
+      </div>
 
     </div>
   )
