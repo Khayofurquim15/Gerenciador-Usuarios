@@ -1,11 +1,11 @@
 
-function ItemLista(){
+function ItemLista({props}){
 
     return(
-        <tr>
-            <th>UserName</th>
-            <td>Cargo</td>
-            <td>Ação</td>
+        <tr className="user-table" >
+            <th>{props.nome}</th>
+            <td>{props.email}</td>
+            <td>{props.cargo}</td>
         </tr>
     );
 };

@@ -7,14 +7,18 @@ function App() {
 
   let [listaUsuarios, setListaUsuarios] = useState([]);
 
-  const receberDadosForm = (dados) => {
+  const [mostrarForm, setMostrarForm] = useState(false);
+
+  const receberDadosForm = (dados) => { // recebe os valores do form atraves de uma função //
 
     const novaLista = [...listaUsuarios];
     novaLista.push(dados);
-    setListaUsuarios(novaLista);
+    setListaUsuarios(novaLista); // adiciona no array //
+
+    setMostrarForm(false); // remove o formulario //
   };
 
-  useEffect(()=> {
+  useEffect(()=> { // garante q vai mostar array atualizado no console //
     console.log(listaUsuarios);
 
   }, [listaUsuarios]);
@@ -26,7 +30,7 @@ function App() {
         <a href="#">Projetos</a>
         <a href="#">Ajuda</a>
 
-        <button>Usuario +</button>
+        <button onClick={()=> setMostrarForm(!mostrarForm)} >Usuario +</button> {/* inverte o valor quando clica no botao */}
       </menu>
 
       <header>
@@ -60,7 +64,7 @@ function App() {
             <button>Procurar</button>
           </div>
 
-          <table className='table-users' >
+          {listaUsuarios.length > 0? <table className='table-users' >
 
             <thead>
               <tr>
@@ -72,17 +76,23 @@ function App() {
             </thead>  
 
             <tbody>
-              <ItemLista />
+
+              {listaUsuarios.map((user, index)=> (
+                  <ItemLista key={index} props={user} />
+              ))}
+
             </tbody>
 
-          </table>
+          </table>: <p>Nenhum usuario ainda...</p> }
 
         </section> {/* FIM DA SECTION */}
 
       </main>
 
       <div>
-        <FormUser usuario={receberDadosForm} />
+        {mostrarForm && ( /* renderiza o form por uma condicional */
+          <FormUser usuario={receberDadosForm} /> 
+        )}
       </div>
 
     </div>
