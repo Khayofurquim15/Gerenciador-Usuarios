@@ -26,7 +26,7 @@ function App() {
   return (
     <div className='container' >
       <menu>
-        <a href="#"> <i class="fa-solid fa-people-line"></i> Usuarios</a>
+        <a href="#"> <i class="fa-solid fa-people-line"></i> Usuários</a>
         <a href="#"> <i class="fa-solid fa-diagram-project"></i> Projetos</a>
         <a href="#"> <i class="fa-solid fa-heart"></i> Ajuda</a>
 
@@ -34,20 +34,29 @@ function App() {
       </menu>
 
       <header>
-        <p>Gerenciador de usuarios  {' > '}  Visão Geral</p>
+        <p>Gerenciador de usuários  {' > '}  Visão Geral</p>
       </header>
 
       <main>
 
         <div className='container-main-title' >
-          <h1>Gerenciador de Usuarios</h1>
+          <h1>Gerenciador de Usuários</h1>
           <p>acompanhe sua equipe e projetos.</p>
         </div>
 
         <section className='container-info' >
-          <div className='all-users' >
-            <p>Todos os Usuarios</p>
 
+          <div className='all-users'>
+
+            <div className='user-icon' >
+              <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div>
+              <p>Usuários </p>
+              {listaUsuarios.length}
+            </div>
+            
           </div>
 
           <div>
@@ -58,7 +67,7 @@ function App() {
         <section className='container-list-users' >
 
           <div className='header-list' >
-            <h2>Lista de Usuarios</h2>
+            <h2>Lista de Usuários</h2>
 
             <input type="text" placeholder='Procurar usuario...' />
             <button>Procurar</button>
@@ -68,7 +77,7 @@ function App() {
 
             <thead>
               <tr>
-                  <th>Usuario</th>
+                  <th>Usuário</th>
                   <th>Perfil</th>
                   <th>Ação</th>    
               </tr>
@@ -83,7 +92,7 @@ function App() {
 
             </tbody>
 
-          </table>: <p>Nenhum usuario ainda...</p> }
+          </table>: <p>Nenhum usuário ainda...</p> }
 
         </section> {/* FIM DA SECTION */}
 
