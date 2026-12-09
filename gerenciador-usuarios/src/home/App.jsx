@@ -26,15 +26,15 @@ function App() {
   return (
     <div className='container' >
       <menu>
-        <a href="#">Usuarios</a>
-        <a href="#">Projetos</a>
-        <a href="#">Ajuda</a>
+        <a href="#"> <i class="fa-solid fa-people-line"></i> Usuarios</a>
+        <a href="#"> <i class="fa-solid fa-diagram-project"></i> Projetos</a>
+        <a href="#"> <i class="fa-solid fa-heart"></i> Ajuda</a>
 
-        <button onClick={()=> setMostrarForm(!mostrarForm)} >Usuario +</button> {/* inverte o valor quando clica no botao */}
+        <button onClick={()=> setMostrarForm(!mostrarForm)} >Novo usuario +</button> {/* inverte o valor quando clica no botao */}
       </menu>
 
       <header>
-        <p>Visão Geral</p>
+        <p>Gerenciador de usuarios  {' > '}  Visão Geral</p>
       </header>
 
       <main>
