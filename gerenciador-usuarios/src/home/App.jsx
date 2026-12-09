@@ -69,7 +69,7 @@ function App() {
           <div className='header-list' >
             <h2>Lista de Usuários</h2>
 
-            <input type="text" placeholder='Procurar usuario...' />
+            <input type="text" placeholder='Procurar usuario pelo nome...' />
             <button>Procurar</button>
           </div>
 
