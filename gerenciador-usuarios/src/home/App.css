@@ -76,7 +76,7 @@ header{
 
 main{
     grid-column: 2/3;
-    grid-row: 3/4;
+    grid-row: 3;
     margin-top: 35px;
 }
 
@@ -201,4 +201,37 @@ section.container-info > div{
 .container-form > form > button:hover{
     background-color: lightgray;
 
+}
+
+table{
+    background-color: var(--cor-cards);
+    width: 100%;
+    border: 1px solid #0000002c;
+    border-radius: 0 0 10px 10px;
+    border-collapse: collapse;
+}
+
+thead{
+    background-color: #efebf5;
+}
+th,td{
+    padding: 10px;
+    text-align: center;
+}
+.bloco-table{
+    display: flex;
+    flex-flow: column;
+    gap: 3px;
+    align-items: flex-start;
+}
+tr.user-table > th{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+.bloco-table .user-email{
+    font-size: 0.9em;
+    color: #00000060;
+    font-weight: normal;
 }

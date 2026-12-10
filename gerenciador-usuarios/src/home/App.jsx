@@ -104,8 +104,8 @@ function App() {
         )}
       </div>
 
-    </div>
-  )
-}
+    </div> // fim do container //
+  );
+};
 
 export default App;

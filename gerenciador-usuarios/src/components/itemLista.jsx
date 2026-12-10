@@ -3,9 +3,17 @@ function ItemLista({props}){
 
     return(
         <tr className="user-table" >
-            <th>{props.nome}</th>
-            <td>{props.email}</td>
+            <th>
+                <i class="fa-solid fa-circle-user" style={{fontSize:'2em'}} ></i>
+                
+                <div className="bloco-table" >
+                    <p className="user-nome" >{props.nome}</p>
+                    <p className="user-email" >{props.email}</p>
+                </div>
+            </th>
+
             <td>{props.cargo}</td>
+            <td><button>...</button></td>
         </tr>
     );
 };
