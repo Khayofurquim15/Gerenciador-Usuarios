@@ -77,7 +77,7 @@ function App() {
 
             <thead>
               <tr>
-                  <th>Usuário</th>
+                  <th style={{textAlign:'left'}} >Usuário</th>
                   <th>Perfil</th>
                   <th>Ação</th>    
               </tr>

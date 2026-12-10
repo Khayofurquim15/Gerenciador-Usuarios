@@ -9,25 +9,13 @@
 }
 
 body{
-    width: 100vw;
-    min-height: 100vh;
     background-color: var(--cor-fundo);
+    overflow-x: hidden;
 }
 
-.container{
-    width: 100vw;
-    height: 100vh;
-
-    display: grid;
-    grid-template-columns: auto 90vw auto;
-    grid-template-rows: 80px 50px auto;
-    column-gap: 10px;
-}
- 
 menu{
     background-color: var(--cor-principal) ;
-    grid-column: 1/4;
-    grid-row: 1/2;
+    height: 80px;
 
     display: flex;
     flex-flow: row nowrap;
@@ -63,21 +51,21 @@ menu > button:hover{
 }
 
 header{
-    grid-column: 1/4;
-    grid-row: 2/3;
     background-color: var(--cor-cards);
     display: flex;
     justify-content: center;
     align-items: center;
-    color: rgba(0, 0, 0, 0.411);
-    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.171);
+    color: #00000069;
+    box-shadow: 2px 4px 6px #0000002c;
     font-size: 0.9em;
+    height: 50px;
 }
 
 main{
-    grid-column: 2/3;
-    grid-row: 3;
-    margin-top: 35px;
+    display: grid;
+    grid-template-columns: auto 90vw auto;
+    margin-top: 35px;    
+    column-gap: 20px;
 }
 
 .container-main-title{
@@ -85,11 +73,12 @@ main{
     padding: 20px;
     height: 120px;
     border-radius: 10px;
-    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.555);
+    box-shadow: 2px 2px 6px #0000008e;
     display: flex;
     flex-flow: column nowrap;
     margin-bottom: 20px;
     justify-content: center;
+    grid-column: 2/3;
 }
 .container-main-title > h1{
     color: white;
@@ -106,6 +95,7 @@ section.container-info{
     display: flex;
     justify-content: space-between;
     margin-bottom: 25px;
+    grid-column: 2/3;
 }
 
 section.container-info > div{
@@ -150,6 +140,13 @@ section.container-info > div{
 }
 .header-list > h2{
     margin-bottom: 10px;
+}
+
+section.container-list-users{
+    grid-column: 2/3;
+    display: flex;
+    flex-flow: column nowrap;
+    margin-bottom: 50px;
 }
 .container-list-users > p{
     text-align: center;
@@ -205,14 +202,15 @@ section.container-info > div{
 
 table{
     background-color: var(--cor-cards);
-    width: 100%;
     border: 1px solid #0000002c;
+    border-collapse: separate;
+    border-spacing: 0;
     border-radius: 0 0 10px 10px;
-    border-collapse: collapse;
 }
 
 thead{
     background-color: #efebf5;
+    height: 50px;
 }
 th,td{
     padding: 10px;
@@ -228,7 +226,6 @@ tr.user-table > th{
     display: flex;
     align-items: center;
     gap: 10px;
-    justify-content: center;
 }
 .bloco-table .user-email{
     font-size: 0.9em;

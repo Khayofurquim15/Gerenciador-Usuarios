@@ -22,7 +22,7 @@ function FormUser({ usuario }){
 
             <form onSubmit={handleSubmit} >
 
-            <input onChange={(e)=> setNome(e.target.value)} value={nome} type="text" placeholder='Nome...' required maxLength={12} />
+            <input onChange={(e)=> setNome(e.target.value)} value={nome} type="text" placeholder='Nome...' required maxLength={15} />
             <input onChange={(e)=> setEmail(e.target.value)} value={email} type="email" placeholder='Email...' required />
             <input onChange={(e)=> setCargo(e.target.value)} value={cargo} type="text" placeholder='Cargo...' required />
 
