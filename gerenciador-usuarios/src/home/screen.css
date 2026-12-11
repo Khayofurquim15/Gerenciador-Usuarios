@@ -1,6 +1,6 @@
 @charset "UTF-8";
 
-@media screen and (min-width:700px) {
+@media screen and (min-width:760px) {
 
     .container {
       grid-template-columns: 300px 1fr; 
@@ -17,8 +17,11 @@
 
     menu{
         grid-area: menu;
-        flex-flow: column nowrap;
+        flex-flow: column-reverse nowrap;
         height: 100%;
+    }
+    menu > .button-new-user{
+        display: block;
     }
 
     main{
@@ -27,26 +30,42 @@
     }
 
     .container-main-title{
-        height: 200px;
+        height: 150px;
         font-size: 1.4em;
         padding-left: 35px;
+        margin-bottom: 15px;
     }
     .container-main-title > p{
         font-size: 0.7em;
     }
+    .container-main-title > .sub-title{
+        display: block;
+    }
 
     section.container-info{
-        justify-content: center;
-        gap: 50px;
+        justify-content: stretch;
+        flex-flow: row nowrap;
+        margin-bottom: 30px;
+    }
+    section.container-info > div{
+        height: 110px;
+        margin: 0;
+        font-size: 1.1em;
+        width: 100%;
     }
 
     section.container-info > div{
         width: 300px;
     }
 
-    .all-users{
+    .container-all-users{
         justify-content: flex-start;
         padding-right: 20px;
+    }
+
+    .bola-1,
+    .bola-2{
+        display: block;
     }
 
 }

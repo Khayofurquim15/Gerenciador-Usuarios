@@ -6,6 +6,7 @@
 
 :root{
     --cor-principal: #32204E;
+    --cor-forte: #211735;
     --cor-fundo: #F8F7FB ;
     --cor-cards: #FFFFFF ;
 }
@@ -29,7 +30,7 @@ body{
     /* INICIO - MENU */
 
 menu{
-    background-color: var(--cor-principal) ;
+    background-color: var(--cor-forte);
     height: 80px;
     grid-area: menu;
 
@@ -53,7 +54,14 @@ menu > a:hover{
     padding: 10px;
     border-radius: 5px;
 }
-menu > button{
+
+    /* FIM - MENU */
+
+menu > .button-new-user{
+    display: none;
+}
+
+.button-new-user{
     padding: 10px;
     border-radius: 10px;
     border: none;
@@ -62,12 +70,9 @@ menu > button{
     transition: background-color 0.5s;
     cursor: pointer;
 }
-menu > button:hover{
+.button-new-user:hover{
     background-color: #adc572;
 }
-
-    /* FIM - MENU */
-
 
 header{
     grid-area: header;
@@ -96,15 +101,16 @@ main{
     /* INICIO - CONTAINER-MAIN-TITLE */
 
 .container-main-title{
-    background-image: linear-gradient(135deg, #271841, #5b3f8b) ;
+    background-image: linear-gradient(135deg, var(--cor-principal), #442a70) ;
     padding: 20px;
     height: 120px;
-    border-radius: 10px;
+    border-radius: 15px;
     box-shadow: 2px 2px 6px #0000008e;
     display: flex;
     flex-flow: column nowrap;
     justify-content: center;
     grid-column: 2/3;
+    margin-bottom: 10px;
 }
 .container-main-title > h1{
     color: white;
@@ -112,9 +118,50 @@ main{
     font-family: "Inter", sans-serif;
 }
 .container-main-title > p{
-    color: #ffffff8a;
+    color: #ffffff67;
     font-size: 0.8em;
     padding-left: 10px;
+}
+.container-main-title > .sub-title{
+    margin-bottom: 5px;
+    font-family: "Roboto Condensed", sans-serif ;
+    color: #dfea89d7;
+    text-align: left;
+    padding-left: 0;
+    display: none;
+}
+
+.bola-1,
+.bola-2{
+    width: 150px;
+    height: 150px;
+    position: absolute;
+    right: 6%;
+    border-radius: 100%;
+    border: 2px solid #2117357c;
+    display: none;
+}
+.bola-2{
+    width: 100px;
+    height: 100px;
+}
+.bola-3{
+    background-color: #dfea89d7;
+    width: 15px;
+    height: 15px;
+    position: absolute;
+    bottom: 10%;
+    left: 3%;
+    border-radius: 100%;
+}
+.bola-4{
+    background-color: #D3D3D3;
+    width: 10px;
+    height: 10px;
+    position: absolute;
+    top: 116%;
+    left: 91%;
+    border-radius: 100%;   
 }
 
     /* FIM CONTAINER-MAIN-TITLE */
@@ -123,35 +170,45 @@ main{
     /* INICIO CONTAINER-INFO */
 
 section.container-info{
+    margin-bottom: 30px;
+    grid-column: 2/3;
+
     display: flex;
     justify-content: space-between;
-    margin-bottom: 35px;
-    grid-column: 2/3;
+    flex-flow: column nowrap;
+    gap: 10px;
 }
 
 section.container-info > div{
     background-color: var(--cor-cards);
     border: 1px solid #0000002c;
     padding: 20px;
-    width: 210px;
     border-radius: 10px;
     font-weight: bold;
+    height: 70px;
+    flex: 1;
 }
 
     /* FIM CONTAINER-INFO */
 
-.all-users{
+.container-all-users{
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
 }
 
-.all-users > .user-icon{
+.container-all-users > .user-icon{
     font-size: 1.7em;
-    background-color: #00000027;
+    background-color: #EEE6FF;
     padding: 5px;
     border-radius: 5px;
+}
+
+.all-users{
+    font-size: 0.8em;
+    color: #0000005e;
+    font-weight: normal;
 }
 
     /* TABELA DE USUARIOS */
@@ -176,6 +233,11 @@ section.container-info > div{
 }
 .header-list > h2{
     margin-bottom: 10px;
+}
+.container-header-list{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
 }
 
 section.container-list-users{

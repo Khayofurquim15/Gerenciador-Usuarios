@@ -32,7 +32,7 @@ function App() {
         <a href="#"> <i class="fa-solid fa-diagram-project"></i> Projetos</a>
         <a href="#"> <i class="fa-solid fa-heart"></i> Ajuda</a>
 
-        <button onClick={()=> setMostrarForm(!mostrarForm)} >Novo usuario +</button> {/* inverte o valor quando clica no botao */}
+        <button className='button-new-user' onClick={()=> setMostrarForm(!mostrarForm)} >Novo usuario +</button> {/* inverte o valor quando clica no botao */}
       </menu>
 
       <header>
@@ -42,20 +42,29 @@ function App() {
       <main>
 
         <div className='container-main-title' >
-          <h1>Gerenciador de Usuários</h1>
+          <p className='sub-title' >PAINEL ADMINISTRATIVO</p>
+          <h1>Gerenciador de usuários</h1>
           <p>acompanhe sua equipe e projetos.</p>
+
+          <div className='bola-1' >
+            <div className='bola-2' >
+                <div className='bola-4' ></div>
+                <div className='bola-3' ></div>
+            </div>
+          </div>
+
         </div>
 
         <section className='container-info' >
 
-          <div className='all-users'>
+          <div className='container-all-users'>
 
             <div className='user-icon' >
               <i class="fa-solid fa-user"></i>
             </div>
 
             <div>
-              <p>Usuários </p>
+              <p className='all-users' >Total de usuários</p>
               {listaUsuarios.length}
             </div>
             
@@ -64,13 +73,21 @@ function App() {
           <div>
             em breve...
           </div>
+
+          <div>
+            em breve
+          </div>
         </section> {/* FIM DA SECTION */}
 
         <section className='container-list-users' >
 
           <div className='header-list' >
-            <h2>Lista de Usuários</h2>
 
+            <div className='container-header-list' >
+              <h2>Lista de Usuários</h2>
+              <button className='button-new-user' onClick={()=> setMostrarForm(!mostrarForm)} >Novo usuario +</button>
+            </div>
+            
             <input type="text" placeholder='Procurar usuario pelo nome...' />
             <button> <i class="fa-solid fa-magnifying-glass"></i> Procurar</button>
           </div>
