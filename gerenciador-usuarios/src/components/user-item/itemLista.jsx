@@ -1,3 +1,4 @@
+import './itemLista.css';
 
 function ItemLista({props}){
 

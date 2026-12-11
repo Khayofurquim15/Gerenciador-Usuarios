@@ -1,7 +1,8 @@
 import './App.css'
-import ItemLista from '../components/itemLista';
+import './screen.css'
+import ItemLista from '../components/user-item/itemLista';
 import { useEffect, useState } from 'react';
-import FormUser from '../components/formUser';
+import FormUser from '../components/form-user/formUser';
 
 function App() {
 
@@ -25,6 +26,7 @@ function App() {
 
   return (
     <div className='container' >
+
       <menu>
         <a href="#"> <i class="fa-solid fa-people-line"></i> Usuários</a>
         <a href="#"> <i class="fa-solid fa-diagram-project"></i> Projetos</a>
@@ -70,7 +72,7 @@ function App() {
             <h2>Lista de Usuários</h2>
 
             <input type="text" placeholder='Procurar usuario pelo nome...' />
-            <button>Procurar</button>
+            <button> <i class="fa-solid fa-magnifying-glass"></i> Procurar</button>
           </div>
 
           {listaUsuarios.length > 0? <table className='table-users' >

@@ -1,0 +1,18 @@
+@charset "UTF-8";
+
+.bloco-table{
+    display: flex;
+    flex-flow: column;
+    gap: 3px;
+    align-items: flex-start;
+}
+tr.user-table > th{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.bloco-table .user-email{
+    font-size: 0.9em;
+    color: #00000060;
+    font-weight: normal;
+}

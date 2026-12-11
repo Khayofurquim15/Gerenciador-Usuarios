@@ -2,6 +2,8 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
 :root{
     --cor-principal: #32204E;
     --cor-fundo: #F8F7FB ;
@@ -10,12 +12,26 @@
 
 body{
     background-color: var(--cor-fundo);
-    overflow-x: hidden;
 }
+
+.container{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+
+    grid-template-areas: 
+        "menu"
+        "header"
+        "main";
+    min-height: 100vh;
+}
+
+    /* INICIO - MENU */
 
 menu{
     background-color: var(--cor-principal) ;
     height: 80px;
+    grid-area: menu;
 
     display: flex;
     flex-flow: row nowrap;
@@ -50,23 +66,34 @@ menu > button:hover{
     background-color: #adc572;
 }
 
+    /* FIM - MENU */
+
+
 header{
+    grid-area: header;
     background-color: var(--cor-cards);
     display: flex;
     justify-content: center;
     align-items: center;
     color: #00000069;
-    box-shadow: 2px 4px 6px #0000002c;
+    box-shadow: 2px 4px 6px #00000017;
     font-size: 0.9em;
     height: 50px;
 }
 
 main{
+    grid-area: main;
+    margin-top: 35px;
+    padding: 20px;
+    min-width: 0;
+
     display: grid;
-    grid-template-columns: auto 90vw auto;
-    margin-top: 35px;    
-    column-gap: 20px;
+    grid-template-columns: auto 1fr auto;
+    column-gap: 10px;
 }
+
+
+    /* INICIO - CONTAINER-MAIN-TITLE */
 
 .container-main-title{
     background-image: linear-gradient(135deg, #271841, #5b3f8b) ;
@@ -76,14 +103,13 @@ main{
     box-shadow: 2px 2px 6px #0000008e;
     display: flex;
     flex-flow: column nowrap;
-    margin-bottom: 20px;
     justify-content: center;
     grid-column: 2/3;
 }
 .container-main-title > h1{
     color: white;
-    font-size: 2.2em;    
-    font-family: "Roboto Condensed", sans-serif;
+    font-size: 2em;    
+    font-family: "Inter", sans-serif;
 }
 .container-main-title > p{
     color: #ffffff8a;
@@ -91,10 +117,15 @@ main{
     padding-left: 10px;
 }
 
+    /* FIM CONTAINER-MAIN-TITLE */
+
+
+    /* INICIO CONTAINER-INFO */
+
 section.container-info{
     display: flex;
     justify-content: space-between;
-    margin-bottom: 25px;
+    margin-bottom: 35px;
     grid-column: 2/3;
 }
 
@@ -106,6 +137,9 @@ section.container-info > div{
     border-radius: 10px;
     font-weight: bold;
 }
+
+    /* FIM CONTAINER-INFO */
+
 .all-users{
     display: flex;
     justify-content: center;
@@ -119,6 +153,8 @@ section.container-info > div{
     padding: 5px;
     border-radius: 5px;
 }
+
+    /* TABELA DE USUARIOS */
 
 .header-list{
     background-color: var(--cor-cards);
@@ -155,51 +191,6 @@ section.container-list-users{
     color: rgba(0, 0, 0, 0.356);
 }
 
-.container-form{
-    background-color: white;
-    border: 1px solid #0000002c;   
-    border-radius: 10px;
-    box-shadow: 0 0 100vw 100vh #00000065;
-    width: 400px;
-    height: 400px;
-    padding: 20px;
-    display: flex;
-    flex-flow: column nowrap;
-    justify-content: center;
-
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-.container-form > form{
-    display: flex;
-    flex-flow: column nowrap;
-    gap: 20px;
-}
-.container-form > h2{
-    padding-bottom: 20px;
-    text-align: center;
-}
-
-.container-form > form > input{
-    padding: 10px;
-    border: 1px solid #0000002c;
-    border-radius: 5px;
-}
-
-.container-form > form > button{
-    padding: 10px;
-    border-radius: 10px;
-    border: 1px solid #0000002c;
-    font-weight: bold;
-    transition: background-color 0.4s;
-}
-.container-form > form > button:hover{
-    background-color: lightgray;
-
-}
-
 table{
     background-color: var(--cor-cards);
     border: 1px solid #0000002c;
@@ -215,20 +206,4 @@ thead{
 th,td{
     padding: 10px;
     text-align: center;
-}
-.bloco-table{
-    display: flex;
-    flex-flow: column;
-    gap: 3px;
-    align-items: flex-start;
-}
-tr.user-table > th{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.bloco-table .user-email{
-    font-size: 0.9em;
-    color: #00000060;
-    font-weight: normal;
 }
