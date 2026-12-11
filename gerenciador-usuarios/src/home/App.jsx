@@ -93,26 +93,26 @@ function App() {
             <button> <i class="fa-solid fa-magnifying-glass"></i> Procurar</button>
           </div>
 
-          {listaUsuarios.length > 0? <table className='table-users' >
+          <table className='table-users' >
 
             <thead>
               <tr>
-                  <th style={{textAlign:'left'}} >Usuário</th>
-                  <th>Perfil</th>
-                  <th>Ação</th>    
+                  <th scope='col' style={{textAlign:'left'}} >Usuário</th>
+                  <th scope='col' >Perfil</th>
+                  <th scope='col' >Ação</th>    
               </tr>
 
             </thead>  
 
-            <tbody>
+            {listaUsuarios.length > 0? <tbody>
 
               {listaUsuarios.map((user, index)=> (
                   <ItemLista key={index} props={user} />
               ))}
 
-            </tbody>
+            </tbody>: <tbody><tr><td colSpan={3} className='text-condicional' >Nenhum usuario ainda...</td></tr></tbody> }
 
-          </table>: <p>Nenhum usuário ainda...</p> }
+          </table>
 
         </section> {/* FIM DA SECTION */}
 
