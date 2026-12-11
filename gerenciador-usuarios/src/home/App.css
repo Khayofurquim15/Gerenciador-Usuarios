@@ -131,21 +131,34 @@ main{
     display: none;
 }
 
-.bola-1,
-.bola-2{
+.container-circle-1,
+.container-circle-2{
     width: 150px;
     height: 150px;
     position: absolute;
     right: 6%;
     border-radius: 100%;
-    border: 2px solid #2117357c;
+    border: 2px solid #5d457c;
     display: none;
 }
-.bola-2{
+.container-circle-3{
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    right: 24%;
+    top: 24%;
+    border-radius: 100%;
+    border: 2px solid #563d75;
+}
+
+.container-circle-2{
+    border: 2px solid #5c447c;   
     width: 100px;
     height: 100px;
+    right: 15%;
+    top: 15%;
 }
-.bola-3{
+.container-ball-1{
     background-color: #dfea89d7;
     width: 15px;
     height: 15px;
@@ -154,13 +167,13 @@ main{
     left: 3%;
     border-radius: 100%;
 }
-.bola-4{
-    background-color: #D3D3D3;
+.container-ball-2{
+    background-color: #B99BEA;
     width: 10px;
     height: 10px;
     position: absolute;
-    top: 116%;
-    left: 91%;
+    top: 100%;
+    left: 100%;
     border-radius: 100%;   
 }
 

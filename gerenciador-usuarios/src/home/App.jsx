@@ -46,10 +46,11 @@ function App() {
           <h1>Gerenciador de usuários</h1>
           <p>acompanhe sua equipe e projetos.</p>
 
-          <div className='bola-1' >
-            <div className='bola-2' >
-                <div className='bola-4' ></div>
-                <div className='bola-3' ></div>
+          <div className='container-circle-1' >
+            <div className='container-circle-2' >
+                <div className='container-ball-1' ></div>
+                  <div className='container-circle-3' ></div>                
+                <div className='container-ball-2' ></div>
             </div>
           </div>
 
