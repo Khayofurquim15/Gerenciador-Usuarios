@@ -14,8 +14,8 @@ function App() {
 
   const [usuarioEdicao, setUsuarioEdicao] = useState(null);
 
-  const atualizarUsuario = (usuarioAtualizado) => { // salva o usuario editado
-      setListaUsuarios(listaUsuarios.map(user => user.id === usuarioAtualizado.id ? usuarioAtualizado : user));
+  const atualizarUsuario = (usuarioAtualizado) => { 
+      setListaUsuarios(listaUsuarios.map(user => user.id === usuarioAtualizado.id ? usuarioAtualizado : user)); // salva o usuario editado //
 
       setUsuarioEdicao(null);
   }
@@ -98,8 +98,15 @@ function App() {
 
           </div>
 
-          <div>
-            em breve
+          <div className='container-users-clock' >
+
+            <div className='clock-icon'><i class="fa-solid fa-user-clock"></i></div>
+
+            <div>
+              <p className='all-clock' >Usuarios pendentes</p>
+              {listaUsuarios.filter(user => user.status == 'pendente').length}
+            </div>
+            
           </div>
 
         </section> {/* FIM DA SECTION */}
@@ -154,7 +161,7 @@ function App() {
       </div>
 
       <div>
-        {usuarioEdicao && (
+        {usuarioEdicao && ( // se não possui dados, não aperece
           <UserOptions
             userOriginal={usuarioEdicao}
             aoSalvar={atualizarUsuario}

@@ -205,7 +205,8 @@ section.container-info > div{
     /* FIM CONTAINER-INFO */
 
 .container-all-users,
-.container-all-projects{
+.container-all-projects,
+.container-users-clock{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -213,7 +214,8 @@ section.container-info > div{
 }
 
 .container-all-users > .user-icon,
-.container-all-projects > .project-icon{
+.container-all-projects > .project-icon,
+.container-users-clock > .clock-icon{
     font-size: 1.7em;
     background-color: #EEE6FF;
     padding: 5px;
@@ -221,7 +223,8 @@ section.container-info > div{
 }
 
 .all-users,
-.all-projects{
+.all-projects,
+.all-clock{
     font-size: 0.8em;
     color: #0000005e;
     font-weight: normal;

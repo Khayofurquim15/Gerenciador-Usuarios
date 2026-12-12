@@ -72,7 +72,8 @@
     }
 
     .container-all-users,
-    .container-all-projects{
+    .container-all-projects,
+    .container-users-clock{
         justify-content: flex-start;
         padding-right: 20px;
     }
