@@ -5,15 +5,16 @@ function FormUser({ usuario }){
 
     const [nome, setNome] = useState('');
     const [email, setEmail] = useState('');
-    const [cargo, setCargo] = useState('');
+    const [perfil, setPerfil] = useState('');
+    const [status, setStatus] = useState('ativo');
 
     const handleSubmit = (event) => {
 
         event.preventDefault(); // impede que a pagina carregue //
-        usuario({nome, email, cargo}); // passa as informações do formulario pra fora //
+        usuario({nome, email, perfil, status}); // passa as informações do formulario pra fora //
 
         setNome('');
-        setCargo('');
+        setPerfil('');
         setEmail('');
     };
 
@@ -25,7 +26,13 @@ function FormUser({ usuario }){
 
             <input onChange={(e)=> setNome(e.target.value)} value={nome} type="text" placeholder='Nome...' required maxLength={15} />
             <input onChange={(e)=> setEmail(e.target.value)} value={email} type="email" placeholder='Email...' required />
-            <input onChange={(e)=> setCargo(e.target.value)} value={cargo} type="text" placeholder='Cargo...' required />
+            <input onChange={(e)=> setPerfil(e.target.value)} value={perfil} type="text" placeholder='Perfil...' required />
+
+            <select name="status" value={status} onChange={(e)=> setStatus(e.target.value)} defaultValue={"ativo"} >
+                <option value="ativo">Ativo</option>
+                <option value="inativo">Inativo</option>
+                <option value="pendente">Pendente</option>
+            </select>
 
             <button type="submit" >Enviar</button>
 

@@ -27,7 +27,8 @@
     text-align: center;
 }
 
-.container-form > form > input{
+.container-form > form > input,
+.container-form > form > select{
     padding: 10px;
     border: 1px solid #0000002c;
     border-radius: 5px;
@@ -42,5 +43,4 @@
 }
 .container-form > form > button:hover{
     background-color: lightgray;
-
 }

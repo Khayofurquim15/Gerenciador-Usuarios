@@ -86,7 +86,7 @@ function App() {
           <div>
             em breve
           </div>
-          
+
         </section> {/* FIM DA SECTION */}
 
         <section className='container-list-users' >
@@ -108,6 +108,7 @@ function App() {
               <tr>
                   <th scope='col' style={{textAlign:'left'}} >Usuário</th>
                   <th scope='col' >Perfil</th>
+                  <th scope='col' >Status</th>
                   <th scope='col' >Ação</th>    
               </tr>
 

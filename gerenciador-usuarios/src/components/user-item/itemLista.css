@@ -16,3 +16,11 @@ tr.user-table > th{
     color: #00000060;
     font-weight: normal;
 }
+
+.user-table button{
+    padding: 10px;
+    border: none;
+    background-color: #ffffff00;
+    font-size: 1.2em;
+    cursor: pointer;
+}

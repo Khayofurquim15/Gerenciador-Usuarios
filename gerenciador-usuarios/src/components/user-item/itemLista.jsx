@@ -12,9 +12,9 @@ function ItemLista({props}){
                     <p className="user-email" >{props.email}</p>
                 </div>
             </th>
-
-            <td>{props.cargo}</td>
-            <td><button>...</button></td>
+            <td>{props.perfil}</td>
+            <td>{props.status}</td>
+            <td><button><i class="fa-solid fa-bars"></i></button></td>
         </tr>
     );
 };
