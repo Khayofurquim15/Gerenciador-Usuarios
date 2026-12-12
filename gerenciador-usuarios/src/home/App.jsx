@@ -7,6 +7,7 @@ import FormUser from '../components/form-user/formUser';
 function App() {
 
   let [listaUsuarios, setListaUsuarios] = useState([]);
+  let [listaProjetos, setListaProjetos] = useState([]);
 
   const [mostrarForm, setMostrarForm] = useState(false);
 
@@ -71,13 +72,21 @@ function App() {
             
           </div>
 
-          <div>
-            em breve...
+          <div className='container-all-projects' >
+
+            <div className='project-icon' ><i class="fa-solid fa-diagram-project"></i></div>
+
+            <div>
+              <p className='all-projects' >Total de projetos</p>
+              {listaProjetos.length}
+            </div>
+
           </div>
 
           <div>
             em breve
           </div>
+          
         </section> {/* FIM DA SECTION */}
 
         <section className='container-list-users' >

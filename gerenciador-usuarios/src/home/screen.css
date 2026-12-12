@@ -71,7 +71,8 @@
         width: 300px;
     }
 
-    .container-all-users{
+    .container-all-users,
+    .container-all-projects{
         justify-content: flex-start;
         padding-right: 20px;
     }
