@@ -3,6 +3,7 @@ import './screen.css'
 import ItemLista from '../components/user-item/itemLista';
 import { useEffect, useState } from 'react';
 import FormUser from '../components/form-user/formUser';
+import UserOptions from '../components/user-options/userOptions';
 
 function App() {
 
@@ -10,6 +11,11 @@ function App() {
   let [listaProjetos, setListaProjetos] = useState([]);
 
   const [mostrarForm, setMostrarForm] = useState(false);
+  const [mostrarOptions, setMostrarOptions] = useState(false);
+
+  function alterarComponenteOpt(){
+      setMostrarOptions(!mostrarOptions);
+  }
 
   const receberDadosForm = (dados) => { // recebe os valores do form atraves de uma função //
 
@@ -117,10 +123,10 @@ function App() {
             {listaUsuarios.length > 0? <tbody>
 
               {listaUsuarios.map((user, index)=> (
-                  <ItemLista key={index} props={user} />
+                  <ItemLista key={index} props={user} callOpt={alterarComponenteOpt} />
               ))}
 
-            </tbody>: <tbody><tr><td colSpan={3} className='text-condicional' >Nenhum usuario ainda...</td></tr></tbody> }
+            </tbody>: <tbody><tr><td colSpan={4} className='text-condicional' >Nenhum usuario ainda...</td></tr></tbody> }
 
           </table>
 
@@ -132,6 +138,11 @@ function App() {
         {mostrarForm && ( /* renderiza o form por uma condicional */
           <FormUser usuario={receberDadosForm} /> 
         )}
+      </div>
+
+      <div>
+        {mostrarOptions && (
+          <UserOptions/>)}
       </div>
 
     </div> // fim do container //

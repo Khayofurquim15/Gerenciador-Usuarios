@@ -1,6 +1,6 @@
 import './itemLista.css';
 
-function ItemLista({props}){
+function ItemLista({props, callOpt}){
 
     return(
         <tr className="user-table" >
@@ -14,7 +14,7 @@ function ItemLista({props}){
             </th>
             <td>{props.perfil}</td>
             <td>{props.status}</td>
-            <td><button><i class="fa-solid fa-bars"></i></button></td>
+            <td><button onClick={callOpt}><i class="fa-solid fa-bars"></i></button></td>
         </tr>
     );
 };
