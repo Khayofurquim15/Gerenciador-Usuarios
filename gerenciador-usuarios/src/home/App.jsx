@@ -34,6 +34,12 @@ function App() {
 
   }, [listaUsuarios]);
 
+  const excluirUsuario = (usuarioID) =>{
+
+    setListaUsuarios(listaUsuarios.filter(user => user.id !== usuarioID));
+    setUsuarioEdicao(null);
+  };
+
   return (
     <div className='container' >
 
@@ -153,6 +159,7 @@ function App() {
             userOriginal={usuarioEdicao}
             aoSalvar={atualizarUsuario}
             aoCancelar={()=> setUsuarioEdicao(null)}
+            aoExcluir={excluirUsuario}
           />)}
       </div>
 
