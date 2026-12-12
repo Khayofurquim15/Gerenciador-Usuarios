@@ -11,10 +11,13 @@ function App() {
   let [listaProjetos, setListaProjetos] = useState([]);
 
   const [mostrarForm, setMostrarForm] = useState(false);
-  const [mostrarOptions, setMostrarOptions] = useState(false);
 
-  function alterarComponenteOpt(){
-      setMostrarOptions(!mostrarOptions);
+  const [usuarioEdicao, setUsuarioEdicao] = useState(null);
+
+  const atualizarUsuario = (usuarioAtualizado) => { // salva o usuario editado
+      setListaUsuarios(listaUsuarios.map(user => user.id === usuarioAtualizado.id ? usuarioAtualizado : user));
+
+      setUsuarioEdicao(null);
   }
 
   const receberDadosForm = (dados) => { // recebe os valores do form atraves de uma função //
@@ -122,8 +125,12 @@ function App() {
 
             {listaUsuarios.length > 0? <tbody>
 
-              {listaUsuarios.map((user, index)=> (
-                  <ItemLista key={index} props={user} callOpt={alterarComponenteOpt} />
+              {listaUsuarios.map((user)=> (
+                  <ItemLista
+                    key={user.id}
+                    usuario={user}
+                    aoEditar={setUsuarioEdicao}
+                  />
               ))}
 
             </tbody>: <tbody><tr><td colSpan={4} className='text-condicional' >Nenhum usuario ainda...</td></tr></tbody> }
@@ -141,8 +148,12 @@ function App() {
       </div>
 
       <div>
-        {mostrarOptions && (
-          <UserOptions/>)}
+        {usuarioEdicao && (
+          <UserOptions
+            userOriginal={usuarioEdicao}
+            aoSalvar={atualizarUsuario}
+            aoCancelar={()=> setUsuarioEdicao(null)}
+          />)}
       </div>
 
     </div> // fim do container //

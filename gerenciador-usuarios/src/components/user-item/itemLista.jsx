@@ -1,6 +1,6 @@
 import './itemLista.css';
 
-function ItemLista({props, callOpt}){
+function ItemLista({usuario, aoEditar}){
 
     return(
         <tr className="user-table" >
@@ -8,13 +8,13 @@ function ItemLista({props, callOpt}){
                 <i class="fa-solid fa-circle-user" style={{fontSize:'2em'}} ></i>
                 
                 <div className="bloco-table" >
-                    <p className="user-nome" >{props.nome}</p>
-                    <p className="user-email" >{props.email}</p>
+                    <p className="user-nome" >{usuario.nome}</p>
+                    <p className="user-email" >{usuario.email}</p>
                 </div>
             </th>
-            <td>{props.perfil}</td>
-            <td>{props.status}</td>
-            <td><button onClick={callOpt}><i class="fa-solid fa-bars"></i></button></td>
+            <td>{usuario.perfil}</td>
+            <td>{usuario.status}</td>
+            <td><button onClick={()=> aoEditar(usuario)}><i class="fa-solid fa-bars"></i></button></td>
         </tr>
     );
 };

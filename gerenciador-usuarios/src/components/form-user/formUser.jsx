@@ -11,7 +11,16 @@ function FormUser({ usuario }){
     const handleSubmit = (event) => {
 
         event.preventDefault(); // impede que a pagina carregue //
-        usuario({nome, email, perfil, status}); // passa as informações do formulario pra fora //
+
+        usuario(
+            {
+                id: Date.now(),
+                nome,
+                email,
+                perfil,
+                status
+            }
+        ); // passa as informações do formulario pra fora //
 
         setNome('');
         setPerfil('');
