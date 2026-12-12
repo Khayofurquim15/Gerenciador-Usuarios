@@ -6,7 +6,7 @@
       grid-template-columns: 300px 1fr; 
       grid-template-rows: auto 1fr;    
       grid-template-areas: 
-        "header header"
+        "menu header"
         "menu   main";
     }
 
@@ -19,9 +19,22 @@
         grid-area: menu;
         flex-flow: column-reverse nowrap;
         height: 100%;
+        justify-content: flex-end;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 20px;
+        position: fixed;
+        width: 300px;
     }
     menu > .button-new-user{
+        margin-top: 20px;
         display: block;
+        width: 100%;
+        height: 50px;
+        font-size: .9em;
+    }
+    menu > a{
+        width: 100%;
     }
 
     main{
