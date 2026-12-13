@@ -36,6 +36,9 @@
     menu > a{
         width: 100%;
     }
+    menu > .container-adicionais{
+        display: block;
+    }
 
     main{
         grid-area: main;

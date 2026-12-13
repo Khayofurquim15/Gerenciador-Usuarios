@@ -47,7 +47,7 @@ menu > a{
     transition: background-color 0.5s ;
     padding: 10px;
     border-radius: 5px;
-    font-size: 0.9em;
+    font-size: 1em;
 }
 menu > a:hover{
     background-color: #ffffff41;
@@ -55,11 +55,27 @@ menu > a:hover{
     border-radius: 5px;
 }
 
-    /* FIM - MENU */
-
 menu > .button-new-user{
     display: none;
 }
+
+menu > .container-adicionais{
+    width: 100%;
+    display: none;
+}
+.container-adicionais > p{
+    font-family: "Roboto Condensed", sans-serif ;
+    color: #5d457c;
+    font-size: 1.3em;
+    text-align: center;
+}
+.container-adicionais > hr{
+    border: 1px solid #5d457c;
+    margin-top: 2px;
+}
+
+    /* FIM - MENU */
+
 
 .button-new-user{
     padding: 10px;

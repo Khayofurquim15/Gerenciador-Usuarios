@@ -68,6 +68,12 @@ function App() {
         <a href="#"> <i class="fa-solid fa-heart"></i> Ajuda</a>
 
         <button className='button-new-user' onClick={()=> setMostrarForm(!mostrarForm)} >Novo usuario +</button> {/* inverte o valor quando clica no botao */}
+
+        <div className='container-adicionais' >
+          <p>ESPAÇO DE TRABALHO</p>
+          <hr />
+        </div>        
+
       </menu>
 
       <header>
