@@ -1,9 +1,10 @@
-import './App.css'
-import './screen.css'
-import ItemLista from '../components/user-item/itemLista';
+import './App.css';
+import './screen.css';
+import ItemLista from '../../components/user-item/itemLista';
 import { useEffect, useState } from 'react';
-import FormUser from '../components/form-user/formUser';
-import UserOptions from '../components/user-options/userOptions';
+import FormUser from '../../components/form-user/formUser';
+import UserOptions from '../../components/user-options/userOptions';
+import { Link } from 'react-router';
 
 function App() {
 
@@ -58,12 +59,11 @@ function App() {
     return user.nome.toLowerCase().includes(userFiltrado.toLowerCase()); // garante que as letras estejam minusculas em ambos //
   });
 
-
   return (
     <div className='container' >
 
       <menu>
-        <a href="#"> <i class="fa-solid fa-people-line"></i> Usuários</a>
+        <Link to="/usuarios" ><i class="fa-solid fa-people-line"></i> Usuários</Link>
         <a href="#"> <i class="fa-solid fa-diagram-project"></i> Projetos</a>
         <a href="#"> <i class="fa-solid fa-heart"></i> Ajuda</a>
 
