@@ -14,6 +14,9 @@ function App() {
 
   const [usuarioEdicao, setUsuarioEdicao] = useState(null);
 
+  const [userProcurado, setUserProcurado] = useState('');
+  const [userFiltrado, setUserFiltrado] = useState('');
+
   const atualizarUsuario = (usuarioAtualizado) => { 
       setListaUsuarios(listaUsuarios.map(user => user.id === usuarioAtualizado.id ? usuarioAtualizado : user)); // salva o usuario editado //
 
@@ -34,11 +37,27 @@ function App() {
 
   }, [listaUsuarios]);
 
-  const excluirUsuario = (usuarioID) =>{
+  const excluirUsuario = (usuarioID) =>{ // remove o usuario pelo id //
 
     setListaUsuarios(listaUsuarios.filter(user => user.id !== usuarioID));
     setUsuarioEdicao(null);
   };
+
+  const procurarUsuario = ()=> {
+    setUserFiltrado(userProcurado.trim()); // salva e remove os espaços nas pontas //
+  }
+
+  const limparBusca = ()=> { // volta a mostrar a lista toda //
+    setUserFiltrado('');
+    setUserProcurado('');
+  }
+
+  const listaFiltrada = listaUsuarios.filter((user)=> {
+    if(!userFiltrado) return true; // se estiver vazio mostra todos //
+
+    return user.nome.toLowerCase().includes(userFiltrado.toLowerCase()); // garante que as letras estejam minusculas em ambos //
+  });
+
 
   return (
     <div className='container' >
@@ -120,8 +139,17 @@ function App() {
               <button className='button-new-user' onClick={()=> setMostrarForm(!mostrarForm)} >Novo usuario +</button>
             </div>
             
-            <input type="text" placeholder='Procurar usuario pelo nome...' />
-            <button> <i class="fa-solid fa-magnifying-glass"></i> Procurar</button>
+            <input onChange={(e)=> setUserProcurado(e.target.value)} value={userProcurado} type="text" placeholder='Procurar usuario pelo nome...' />
+
+            <button onClick={procurarUsuario} >
+               <i class="fa-solid fa-magnifying-glass"></i> 
+               <p className='text-procurar' >Procurar</p> 
+            </button>
+
+            <button onClick={limparBusca} >
+              Limpar
+            </button>
+
           </div>
 
           <table className='table-users' >
@@ -138,7 +166,7 @@ function App() {
 
             {listaUsuarios.length > 0? <tbody>
 
-              {listaUsuarios.map((user)=> (
+              {listaFiltrada.map((user)=> (
                   <ItemLista
                     key={user.id}
                     usuario={user}

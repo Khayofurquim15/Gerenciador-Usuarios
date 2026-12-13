@@ -291,3 +291,7 @@ th,td{
 tbody > tr:hover{
     background-color: #f0edf35e;
 }
+
+.text-procurar{
+    display: none;
+}
