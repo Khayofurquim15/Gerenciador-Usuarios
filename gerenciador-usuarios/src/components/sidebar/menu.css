@@ -11,7 +11,8 @@
     align-items: center;
 }
 
-.sidebar > a{
+.sidebar > a,
+.sidebar-mobile > a{
     text-decoration: none;
     font-weight: bold;
     color: white;
@@ -24,7 +25,8 @@
     gap: 7px;
 }
 
-.sidebar > a:hover{
+.sidebar > a:hover,
+.sidebar-mobile > a:hover{
     text-decoration: underline;
     color: #5d457c;
 }
@@ -55,10 +57,36 @@
     color: white;
 }
 
+.sidebar-mobile{
+    background-color: var(--cor-forte);
+    position: absolute;
+    top: 11%;
+    width: 80%;
+    display: flex;
+    flex-flow: column;
+    justify-content: flex-start;
+    gap: 10px;
+    height: 300px;
+    padding: 20px;
+    border-radius: 0 0 10px 10px;
+}
+
+.burger-button{
+    background-color: #ffffff00;
+    border: none;
+    color: white;
+    font-size: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.burger-button:hover{
+    color: #bdbcbc;
+}
+
 @media screen and (min-width:760px) {
 
     .sidebar{
-        grid-area: menu;
         flex-flow: column nowrap;
         height: 100%;
         justify-content: flex-start;

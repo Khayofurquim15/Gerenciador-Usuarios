@@ -154,7 +154,7 @@ function App() {
               <button className='button-new-user' onClick={()=> setMostrarForm(!mostrarForm)} > <CirclePlus /> Novo usuario </button>
             </div>
             
-            <div style={{display:'flex'}} >
+            <div style={{display:'flex', gap:'10px'}} >
 
               <input onChange={(e)=> setUserProcurado(e.target.value)} value={userProcurado} type="text" placeholder='Procurar usuario pelo nome...' />
 

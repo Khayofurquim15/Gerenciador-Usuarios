@@ -212,7 +212,6 @@ section.container-info > div{
     cursor: pointer;
     padding: 10px;
     border-radius: 5px;
-    margin-left: 10px;
     border: 1px solid #0000002c;
     display: flex;
     align-items: center;
@@ -233,6 +232,8 @@ section.container-info > div{
 .container-header-list{
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 5px;
     margin-bottom: 20px;
 }
 .text-oculto{
