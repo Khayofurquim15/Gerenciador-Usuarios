@@ -1,136 +1,15 @@
 @charset "UTF-8";
 
-body{
-    background-color: var(--cor-fundo);
-}
-
-.container{
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr;
-
-    grid-template-areas: 
-        "menu"
-        "header"
-        "main";
-    min-height: 100vh;
-}
-
-   
-
-.sidebar{ /* MENU */
-    grid-area: menu;
-}
-
-header{
-    grid-area: header;
-    background-color: var(--cor-cards);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #00000069;
-    box-shadow: 2px 4px 6px #00000017;
-    font-size: 0.9em;
-    height: 50px;
-}
-
-main{
-    grid-area: main;
-    margin-top: 35px;
-    padding: 20px;
+.container-app{
     min-width: 0;
-
     display: grid;
     grid-template-columns: auto 1fr auto;
-    column-gap: 10px;
 }
 
 
-    /* INICIO - CONTAINER-MAIN-TITLE */
+    /* INICIO SECTION INFO */
 
-.container-main-title{
-    background-color: var(--cor-principal);
-    padding: 20px;
-    height: 120px;
-    border-radius: 15px;
-    box-shadow: 2px 2px 6px #0000008e;
-    display: flex;
-    flex-flow: column nowrap;
-    justify-content: center;
-    grid-column: 2/3;
-    margin-bottom: 10px;
-}
-.container-main-title > h1{
-    color: white;
-    font-size: 2em;    
-    font-family: "Inter", sans-serif;
-}
-.container-main-title > p{
-    color: #ffffff67;
-    font-size: 0.8em;
-    padding-left: 10px;
-}
-.container-main-title > .sub-title{
-    margin-bottom: 5px;
-    font-family: "Roboto Condensed", sans-serif ;
-    color: #dfea89d7;
-    text-align: left;
-    padding-left: 0;
-    display: none;
-}
-
-.container-circle-1,
-.container-circle-2{
-    width: 150px;
-    height: 150px;
-    position: absolute;
-    right: 6%;
-    border-radius: 100%;
-    border: 2px solid #5d457c;
-    display: none;
-}
-.container-circle-3{
-    width: 50px;
-    height: 50px;
-    position: absolute;
-    right: 24%;
-    top: 24%;
-    border-radius: 100%;
-    border: 2px solid #563d75;
-}
-
-.container-circle-2{
-    border: 2px solid #5c447c;   
-    width: 100px;
-    height: 100px;
-    right: 15%;
-    top: 15%;
-}
-.container-ball-1{
-    background-color: #dfea89d7;
-    width: 15px;
-    height: 15px;
-    position: absolute;
-    bottom: 10%;
-    left: 3%;
-    border-radius: 100%;
-}
-.container-ball-2{
-    background-color: #B99BEA;
-    width: 10px;
-    height: 10px;
-    position: absolute;
-    top: 100%;
-    left: 100%;
-    border-radius: 100%;   
-}
-
-    /* FIM CONTAINER-MAIN-TITLE */
-
-
-    /* INICIO CONTAINER-INFO */
-
-section.container-info{
+section.info{
     margin-bottom: 30px;
     grid-column: 2/3;
 
@@ -140,7 +19,7 @@ section.container-info{
     gap: 10px;
 }
 
-section.container-info > div{
+section.info > .container-infos{
     background-color: var(--cor-cards);
     border: 1px solid #0000002c;
     padding: 20px;
@@ -152,18 +31,14 @@ section.container-info > div{
 
     /* FIM CONTAINER-INFO */
 
-.container-all-users,
-.container-all-projects,
-.container-users-clock{
+section.info > .container-infos{
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
 }
 
-.user-icon,
-.project-icon,
-.clock-icon{
+.info-icon{
     width: 50px;
     height: 50px;
     background-color: #EEE6FF;
@@ -171,9 +46,7 @@ section.container-info > div{
     border-radius: 5px;
 }
 
-.all-users,
-.all-projects,
-.all-clock{
+.container-infos > div > p{
     font-size: 0.8em;
     color: #0000005e;
     font-weight: normal;
@@ -239,7 +112,7 @@ section.container-info > div{
 .text-oculto{
     display: none;
 }
-section.container-list-users{
+section.list-users{
     grid-column: 2/3;
     display: flex;
     flex-flow: column nowrap;
@@ -272,3 +145,26 @@ tbody > tr:hover{
     background-color: #f0edf35e;
 }
 
+@media screen and (min-width:760px) {
+
+    section.info{
+        justify-content: stretch;
+        flex-flow: row nowrap;
+        margin-bottom: 30px;
+    }
+    section.info > .container-infos{
+        height: 110px;
+        margin: 0;
+        font-size: 1.1em;
+        width: 100%;
+    }
+
+    section.info > .container-infos{
+        width: 300px;
+    }
+
+    section.info > .container-infos{
+        justify-content: flex-start;
+        padding-right: 20px;
+    }
+}

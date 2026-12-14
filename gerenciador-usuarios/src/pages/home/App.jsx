@@ -1,10 +1,8 @@
 import './App.css';
-import './screen.css';
 import ItemLista from '../../components/user-item/itemLista';
 import { useEffect, useState } from 'react';
 import FormUser from '../../components/form-user/formUser';
 import UserOptions from '../../components/user-options/userOptions';
-import Sidebar from '../../components/sidebar/menu';
 import { User, DiagramFlowHorizontal, UserRoundClock, Search, Trash, CirclePlus } from 'lucide-react';
 
 function App() {
@@ -83,61 +81,38 @@ function App() {
   });
 
   return (
-    <div className='container' >
 
-      <Sidebar /> {/* SIDEBAR OU MENU */}
+      <div className='container-app' >
 
-      <header>
-        <p>Gerenciador de usuários  {' > '}  Visão Geral</p>
-      </header>
+        <section className='info' >
 
-      <main>
-
-        <div className='container-main-title' >
-          <p className='sub-title' >PAINEL ADMINISTRATIVO</p>
-          <h1>Gerenciador de usuários</h1>
-          <p>acompanhe sua equipe e projetos.</p>
-
-          <div className='container-circle-1' >
-            <div className='container-circle-2' >
-                <div className='container-ball-1' ></div>
-                  <div className='container-circle-3' ></div>                
-                <div className='container-ball-2' ></div>
-            </div>
-          </div>
-
-        </div>
-
-        <section className='container-info' >
-
-          <div className='container-all-users'>
-
-            <User className='user-icon' />
+          <div className='container-infos'>
+            <User className='info-icon' />
 
             <div>
-              <p className='all-users' >Total de usuários</p>
+              <p>Total de usuários</p>
               {listaUsuarios.length}
             </div>
             
           </div>
 
-          <div className='container-all-projects' >
+          <div className='container-infos' >
 
-            <DiagramFlowHorizontal className='project-icon' />
+            <DiagramFlowHorizontal className='info-icon' />
 
             <div>
-              <p className='all-projects' >Total de projetos</p>
+              <p>Total de projetos</p>
               {listaProjetos.length}
             </div>
 
           </div>
 
-          <div className='container-users-clock' >
+          <div className='container-infos' >
 
-            <UserRoundClock className='clock-icon' />
+            <UserRoundClock className='info-icon' />
 
             <div>
-              <p className='all-clock' >Usuarios pendentes</p>
+              <p>Usuarios pendentes</p>
               {listaUsuarios.filter(user => user.status == 'pendente').length}
             </div>
             
@@ -145,7 +120,7 @@ function App() {
 
         </section> {/* FIM DA SECTION */}
 
-        <section className='container-list-users' >
+        <section className='list-users' >
 
           <div className='header-list' >
 
@@ -169,7 +144,8 @@ function App() {
               </button>
 
             </div>
-          </div>
+
+          </div> { /* FIM DO HEADER LIST */ }
 
           <table className='table-users' >
 
@@ -199,25 +175,23 @@ function App() {
 
         </section> {/* FIM DA SECTION */}
 
-      </main>
+        <div>
+          {mostrarForm && ( /* renderiza o form por uma condicional */
+            <FormUser usuario={receberDadosForm} />  // FORM PARA CRIAR USUARIOS //
+          )}          
+        </div>
 
-      <div>
-        {mostrarForm && ( /* renderiza o form por uma condicional */
-          <FormUser usuario={receberDadosForm} /> 
-        )}
-      </div>
-
-      <div>
+        <div>
         {usuarioEdicao && ( // se não possui dados, não aperece
           <UserOptions
             userOriginal={usuarioEdicao}
             aoSalvar={atualizarUsuario}
-            aoCancelar={()=> setUsuarioEdicao(null)}
+            aoCancelar={()=> setUsuarioEdicao(null)} // FORM DE EIDITAR USUARIOS //
             aoExcluir={excluirUsuario}
           />)}
-      </div>
+        </div>
 
-    </div> // fim do container //
+      </div> // FIM DO CONTAINER APP //
   );
 };
 
