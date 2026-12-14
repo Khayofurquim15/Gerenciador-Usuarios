@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import FormUser from '../../components/form-user/formUser';
 import UserOptions from '../../components/user-options/userOptions';
 import Sidebar from '../../components/sidebar/menu';
+import { User, DiagramFlowHorizontal, UserRoundClock, Search, Trash, CirclePlus } from 'lucide-react';
 
 function App() {
 
@@ -111,9 +112,7 @@ function App() {
 
           <div className='container-all-users'>
 
-            <div className='user-icon' >
-              <i class="fa-solid fa-user"></i>
-            </div>
+            <User className='user-icon' />
 
             <div>
               <p className='all-users' >Total de usuários</p>
@@ -124,7 +123,7 @@ function App() {
 
           <div className='container-all-projects' >
 
-            <div className='project-icon' ><i class="fa-solid fa-diagram-project"></i></div>
+            <DiagramFlowHorizontal className='project-icon' />
 
             <div>
               <p className='all-projects' >Total de projetos</p>
@@ -135,7 +134,7 @@ function App() {
 
           <div className='container-users-clock' >
 
-            <div className='clock-icon'><i class="fa-solid fa-user-clock"></i></div>
+            <UserRoundClock className='clock-icon' />
 
             <div>
               <p className='all-clock' >Usuarios pendentes</p>
@@ -152,20 +151,24 @@ function App() {
 
             <div className='container-header-list' >
               <h2>Lista de Usuários</h2>
-              <button className='button-new-user' onClick={()=> setMostrarForm(!mostrarForm)} >Novo usuario +</button>
+              <button className='button-new-user' onClick={()=> setMostrarForm(!mostrarForm)} > <CirclePlus /> Novo usuario </button>
             </div>
             
-            <input onChange={(e)=> setUserProcurado(e.target.value)} value={userProcurado} type="text" placeholder='Procurar usuario pelo nome...' />
+            <div style={{display:'flex'}} >
 
-            <button onClick={procurarUsuario} >
-               <i class="fa-solid fa-magnifying-glass"></i> 
-               <p className='text-procurar' >Procurar</p> 
-            </button>
+              <input onChange={(e)=> setUserProcurado(e.target.value)} value={userProcurado} type="text" placeholder='Procurar usuario pelo nome...' />
 
-            <button onClick={limparBusca} >
-              Limpar
-            </button>
+              <button className='button-search' onClick={procurarUsuario} >
+                 <Search className='search-icon' />
+                 <p className='text-oculto' >Procurar</p>
+              </button>
 
+              <button className='button-clear' onClick={limparBusca} >
+                <Trash className='trash-icon' />
+                <p className='text-oculto' >Limpar</p>
+              </button>
+
+            </div>
           </div>
 
           <table className='table-users' >

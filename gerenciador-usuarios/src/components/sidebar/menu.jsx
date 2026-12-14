@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router';
+import { DiagramFlowHorizontal, Handshake, LayoutGrid, Users } from 'lucide-react';
 import './menu.css'
 
 function Sidebar(){
@@ -10,10 +11,10 @@ function Sidebar(){
                 <hr />
             </div>
 
-            <NavLink to="/" >Visão Geral</NavLink>
-            <NavLink to="/usuarios" > <i class="fa-solid fa-people-line"></i> Usuários </NavLink>
-            <NavLink to="/projetos" > <i class="fa-solid fa-diagram-project"></i> Projetos </NavLink>
-            <NavLink to="/ajuda" > <i class="fa-solid fa-heart"></i> Ajuda </NavLink>
+            <NavLink to="/" > <LayoutGrid className='sidebar-icon' /> Visão Geral</NavLink>
+            <NavLink to="/usuarios" > <Users className='sidebar-icon' /> Usuários </NavLink>
+            <NavLink to="/projetos" > <DiagramFlowHorizontal className='sidebar-icon' /> Projetos </NavLink>
+            <NavLink to="/ajuda" ><Handshake className='sidebar-icon' /> Ajuda </NavLink>
         </nav>
     )
 };

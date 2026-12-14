@@ -16,26 +16,10 @@ body{
     min-height: 100vh;
 }
 
-    /* INICIO - MENU */
+   
 
-.sidebar{
+.sidebar{ /* MENU */
     grid-area: menu;
-}
-
-    /* FIM - MENU */
-
-
-.button-new-user{
-    padding: 10px;
-    border-radius: 10px;
-    border: none;
-    font-weight: bold;
-    background-color: #DFF6A5;
-    transition: background-color 0.5s;
-    cursor: pointer;
-}
-.button-new-user:hover{
-    background-color: #adc572;
 }
 
 header{
@@ -177,10 +161,11 @@ section.container-info > div{
     gap: 10px;
 }
 
-.container-all-users > .user-icon,
-.container-all-projects > .project-icon,
-.container-users-clock > .clock-icon{
-    font-size: 1.7em;
+.user-icon,
+.project-icon,
+.clock-icon{
+    width: 50px;
+    height: 50px;
     background-color: #EEE6FF;
     padding: 5px;
     border-radius: 5px;
@@ -196,33 +181,63 @@ section.container-info > div{
 
     /* TABELA DE USUARIOS */
 
+
+.button-new-user{
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    background-color: #DFF6A5;
+    transition: background-color 0.5s;
+    cursor: pointer;    
+    gap: 5px;
+}
+.button-new-user:hover{
+    background-color: #adc572;
+}
+
 .header-list{
     background-color: var(--cor-cards);
     border: 1px solid #0000002c;
     padding: 20px;
     border-radius: 10px 10px 0 0;
 }
-.header-list > input{
+.header-list > div > input{
     padding: 10px;
     border-radius: 5px;
     border: 1px solid #0000002c;
     width: 230px;
 }
-.header-list > button{
+.header-list > div > button{
+    cursor: pointer;
     padding: 10px;
     border-radius: 5px;
     margin-left: 10px;
     border: 1px solid #0000002c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.header-list .button-search:hover,
+.header-list .button-clear:hover{
+    background-color: #d6d6d6;
 }
 .header-list > h2{
     margin-bottom: 10px;
+}
+.search-icon,
+.trash-icon{
+    width: 18px;
+    height: 18px;
 }
 .container-header-list{
     display: flex;
     justify-content: space-between;
     margin-bottom: 20px;
 }
-
+.text-oculto{
+    display: none;
+}
 section.container-list-users{
     grid-column: 2/3;
     display: flex;
@@ -256,6 +271,3 @@ tbody > tr:hover{
     background-color: #f0edf35e;
 }
 
-.text-procurar{
-    display: none;
-}

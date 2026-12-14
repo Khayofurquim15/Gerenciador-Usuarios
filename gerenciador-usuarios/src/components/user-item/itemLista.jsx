@@ -1,3 +1,4 @@
+import { Pencil } from 'lucide-react';
 import './itemLista.css';
 
 function ItemLista({usuario, aoEditar}){
@@ -14,7 +15,7 @@ function ItemLista({usuario, aoEditar}){
             </th>
             <td>{usuario.perfil}</td>
             <td>{usuario.status}</td>
-            <td><button onClick={()=> aoEditar(usuario)}><i class="fa-solid fa-bars"></i></button></td>
+            <td><button onClick={()=> aoEditar(usuario)}> <Pencil /> </button></td>
         </tr>
     );
 };
