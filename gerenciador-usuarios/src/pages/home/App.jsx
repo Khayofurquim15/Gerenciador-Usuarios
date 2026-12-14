@@ -8,7 +8,29 @@ import { Link } from 'react-router';
 
 function App() {
 
-  let [listaUsuarios, setListaUsuarios] = useState([]);
+  let [listaUsuarios, setListaUsuarios] = useState(()=> { // tudo executado dentro do array
+
+    try{// forma segura de lidar com erros //
+
+      const dados = localStorage.getItem("usuarios");
+
+      if(dados && dados !== "undefined"){ // verifica se existe e se não é string undefined //
+        return JSON.parse(dados); // então puxa os usuarios salvos //
+      }
+    }catch(erro){
+      console.error('LocalStore não lido ', erro) // mostra o determinado erro no console //
+    }
+    return []; // retorno padrão caso de erro ou não
+    
+  });
+
+  useEffect(()=> { // salva sempre que um usuario muda //
+
+    if(listaUsuarios !== undefined){ // evita salvar sem nada //
+      localStorage.setItem("usuarios", JSON.stringify(listaUsuarios));
+    }
+  },[listaUsuarios]);
+
   let [listaProjetos, setListaProjetos] = useState([]);
 
   const [mostrarForm, setMostrarForm] = useState(false);
