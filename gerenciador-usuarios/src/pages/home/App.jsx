@@ -4,7 +4,7 @@ import ItemLista from '../../components/user-item/itemLista';
 import { useEffect, useState } from 'react';
 import FormUser from '../../components/form-user/formUser';
 import UserOptions from '../../components/user-options/userOptions';
-import { Link } from 'react-router';
+import Sidebar from '../../components/sidebar/menu';
 
 function App() {
 
@@ -84,19 +84,7 @@ function App() {
   return (
     <div className='container' >
 
-      <menu>
-        <Link to="/usuarios" ><i class="fa-solid fa-people-line"></i> Usuários</Link>
-        <a href="#"> <i class="fa-solid fa-diagram-project"></i> Projetos</a>
-        <a href="#"> <i class="fa-solid fa-heart"></i> Ajuda</a>
-
-        <button className='button-new-user' onClick={()=> setMostrarForm(!mostrarForm)} >Novo usuario +</button> {/* inverte o valor quando clica no botao */}
-
-        <div className='container-adicionais' >
-          <p>ESPAÇO DE TRABALHO</p>
-          <hr />
-        </div>        
-
-      </menu>
+      <Sidebar /> {/* SIDEBAR OU MENU */}
 
       <header>
         <p>Gerenciador de usuários  {' > '}  Visão Geral</p>

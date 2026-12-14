@@ -1,13 +1,18 @@
 import "./usuarios.css";
-import { Link } from "react-router";
+import Sidebar from "../../components/sidebar/menu";
 
 function Usuarios(){
 
     return(
-        <div>
-            <h1>Pagina de Usuarios</h1>
-            <p>Area em desenvolvimento...</p>
-            <Link to="/" >HOME</Link>
+        <div className="container" >
+
+            <Sidebar />
+
+            <main>
+                <h1>Pagina de Usuarios</h1>
+                <p>Area em desenvolvimento...</p>
+            </main>
+            
         </div>
     )
 }
