@@ -1,7 +1,7 @@
 import { useState } from "react";
 import './formUser.css';
 
-function FormUser({ usuario }){
+function FormUser({ usuario, aoCancelar }){
 
     const [nome, setNome] = useState('');
     const [email, setEmail] = useState('');
@@ -44,6 +44,7 @@ function FormUser({ usuario }){
             </select>
 
             <button type="submit" >Enviar</button>
+            <button onClick={aoCancelar} >Cancelar</button>
 
             </form>
         </div>

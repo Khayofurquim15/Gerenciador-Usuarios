@@ -177,7 +177,7 @@ function App() {
 
         <div>
           {mostrarForm && ( /* renderiza o form por uma condicional */
-            <FormUser usuario={receberDadosForm} />  // FORM PARA CRIAR USUARIOS //
+            <FormUser usuario={receberDadosForm} aoCancelar={()=> setMostrarForm(!mostrarForm)} />  // FORM PARA CRIAR USUARIOS //
           )}          
         </div>
 
